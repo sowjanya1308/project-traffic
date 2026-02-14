@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Smart Traffic Management</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+<div class="logo">AI Traffic</div>
+<nav>
+<a href="#">Home</a>
+<a href="display.html">Learn More</a>
+<a href="#">Contact</a>
+</nav>
+</header>
+
+
+<section class="hero">
+<div class="hero-content">
+<h1>AI Smart Traffic Management</h1>
+<p>Detecting Emergency Vehicles & Clearing Traffic Automatically</p>
+<p>Technology that protects life’s one chance.</p>
+<a href="#" class="btn">Learn More</a>
+</div>
+</section>
+
+
+<section class="city-section">
+<div class="city-box">
+
+<h2>Emergency Vehicle Location</h2>
+<p>Select the city where the emergency vehicle is located.</p>
+
+<form id="cityForm">
+
+<select id="citySelect" required>
+<option value="">-- Select City --</option>
+<option value="Hyderabad">Hyderabad</option>
+<option value="Mumbai">Mumbai</option>
+<option value="Delhi">Delhi</option>
+<option value="Bangalore">Bangalore</option>
+<option value="Chennai">Chennai</option>
+</select>
+
+<!-- NEW PLACE DROPDOWN -->
+<select id="placeSelect" required>
+<option value="">-- Select Place --</option>
+</select>
+
+<button type="submit" class="btn">Activate AI Control</button>
+
+</form>
+
+<p id="cityOutput" class="output-message"></p>
+
+</div>
+</section>
+
+
+<section class="section">
+<div class="text">
+<h2>About Our System</h2>
+<p>
+Our AI-powered traffic control system detects ambulances 
+and fire trucks in real time using computer vision.
+It automatically clears signals and updates live traffic.
+and optimizes traffic signals to save precious minutes, ensuring faster emergency response.
+</p>
+</div>
+
+<div class="image">
+<img src="https://static.toiimg.com/thumb/msid-54910543,width-1280,height-720,resizemode-72/54910543.jpg">
+</div>
+</section>
+
+
+<section class="section reverse">
+<div class="text">
+<h2>Problem We Solve</h2>
+<p>
+Emergency vehicles often get stuck in traffic.
+Fixed signal systems delay life-saving services.
+Saves critical minutes for emergency responders.
+Reduces congestion for everyone else.
+Improves road safety.
+Provides cities with smart, AI-driven traffic solutions.
+</p>
+</div>
+
+<div class="image">
+<img src="traffic.jpeg">
+</div>
+</section>
+
+
+<section class="section">
+<div class="text">
+<h2>Our Smart Solution</h2>
+<ul>
+<li>AI Camera Detection</li>
+<li>Automatic Signal Control</li>
+<li>Live Traffic Monitoring</li>
+<li>Navigation App Integration</li>
+<li>Easy Integration: Works with existing traffic lights</li>
+<li>Data Analytics for planners</li>
+</ul>
+</div>
+
+<div class="image">
+<img src="https://img.freepik.com/premium-photo/futuristic-autonomous-ambulances-with-ai-navigation-ambulance-navigating-city-streets-autonomously-guided-by-ai-reach-emergencies-quickly_1230253-24159.jpg">
+</div>
+</section>
+
+
+<footer>
+2026 AI Smart Traffic System | Designed for You
+</footer>
+
+
+<script>
+
+// city -> places mapping
+const cityPlaces = {
+
+Hyderabad:[
+"Gachibowli","Hitech City","Kukatpally","Secunderabad","Begumpet"
+],
+
+Mumbai:[
+"Andheri","Bandra","Dadar","Powai","Navi Mumbai"
+],
+
+Delhi:[
+"Connaught Place","Karol Bagh","Rohini","Saket","Dwarka"
+],
+
+Bangalore:[
+"Whitefield","Electronic City","Indiranagar","BTM Layout","Yelahanka"
+],
+
+Chennai:[
+"T Nagar","Velachery","Anna Nagar","Tambaram","OMR"
+]
+
+};
+
+
+// update places when city changes
+document.getElementById("citySelect").addEventListener("change",function(){
+
+const city=this.value;
+const placeSelect=document.getElementById("placeSelect");
+
+placeSelect.innerHTML='<option value="">-- Select Place --</option>';
+
+if(cityPlaces[city]){
+cityPlaces[city].forEach(place=>{
+const opt=document.createElement("option");
+opt.value=place;
+opt.textContent=place;
+placeSelect.appendChild(opt);
+});
+}
+
+});
+
+
+// submit form
+document.getElementById("cityForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const city=document.getElementById("citySelect").value;
+const place=document.getElementById("placeSelect").value;
+const output=document.getElementById("cityOutput");
+
+if(city && place){
+
+// mock random traffic
+const traffic=["LOW 🟢","MEDIUM 🟡","HIGH 🔴"];
+const ambulance=Math.random()>0.5;
+
+const trafficLevel=traffic[Math.floor(Math.random()*traffic.length)];
+
+let msg="🚦 Traffic Level: "+trafficLevel+"<br>";
+
+if(ambulance){
+msg+="🚑 Ambulance detected → Signal priority enabled";
+}else{
+msg+="🚑 No ambulance detected → Normal traffic";
+}
+
+output.innerHTML=
+"🚑 AI Traffic Clearance Activated in <strong>"+city+
+"</strong><br>📍 "+place+"<br>"+msg;
+
+output.style.opacity="1";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
